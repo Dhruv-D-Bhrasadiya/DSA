@@ -1,16 +1,25 @@
 class Solution {
     int ans = 0;
     public int averageOfSubtree(TreeNode root) {
-        dfs(root);
+        solve(root);
         return ans;
     }
-    private int[] dfs(TreeNode node) {
-        if (node == null) return new int[]{0, 0};
-        int[] left = dfs(node.left);
-        int[] right = dfs(node.right);
-        int sum = left[0] + right[0] + node.val;
-        int cnt = left[1] + right[1] + 1;
-        if (sum / cnt == node.val) ans++;
-        return new int[]{sum, cnt};
+    private void solve(TreeNode root) {
+        if (root == null) return;
+        int count = getCount(root);
+        int sum = getSum(root);
+
+        if (sum / count == root.val) ans++;
+
+        solve(root.left);
+        solve(root.right);
+    }
+    private int getSum(TreeNode root){
+        if (root == null) return 0;
+        return root.val + getSum(root.right) + getSum(root.left);
+    }
+    private int getCount(TreeNode root){
+        if (root == null) return 0;
+        return 1 + getCount(root.right) + getCount(root.left);
     }
 }
