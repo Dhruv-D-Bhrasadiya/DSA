@@ -3,8 +3,7 @@ class Solution {
         int n = s.length();
 
         for(int i = 0; i < n; i++){
-            int i2 = n - i - 1;
-            if(i2 >= 0 && s.charAt(i) == s.charAt(n - i - 1)){
+            if(s.charAt(i) == s.charAt(n - i - 1)){
                 return i;
             }
         }
