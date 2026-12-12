@@ -25,6 +25,6 @@ class Solution {
         long a1 = (long)pm1 * pm2 * 100000;
         long a2 = (long)nm1 * nm2 * 100000;
         long a3 = (long)pm1 * nm1 * -100000;
-        return a1 > a2 ? (a1 > a3 ? a1 : a3) : (a2 > a3 ? a2 : a3);
+        return Math.max(Math.max(a1,a2) , a3);
     }
 }
