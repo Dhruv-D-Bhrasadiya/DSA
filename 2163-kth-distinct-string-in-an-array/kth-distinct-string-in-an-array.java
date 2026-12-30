@@ -1,19 +1,17 @@
 class Solution {
     public String kthDistinct(String[] arr, int k) {
         int n = arr.length;
-        HashMap<String, List<Integer>> hm = new HashMap<>();
+        HashMap<String, Integer> hm = new LinkedHashMap<>();
 
-        for(int i = 0; i < n; i++){
-            List<Integer> l = hm.getOrDefault(arr[i], new ArrayList<>()); 
-            l.add(i);
-            hm.put(arr[i], l);
+        for(String s : arr){
+            hm.put(s, hm.getOrDefault(s, 0) + 1);
         }
-        for(int i = 0; i < n; i++){
-            List<Integer> l = hm.get(arr[i]); 
-            if(l.size() == 1){
+
+        for(String s : arr){
+            if(hm.get(s) == 1){
                 k--;
                 if(k == 0){
-                    return arr[i];
+                    return s;
                 }
             }
         }
